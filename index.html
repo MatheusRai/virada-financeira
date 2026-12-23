@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virada Financeira 2027 — a planilha que mostra para onde vai o seu dinheiro</title>
+<meta name="description" content="Planilha pronta para Excel e Google Planilhas: controle de gastos, orçamento, plano de quitação de dívidas e contas de janeiro. Pagamento único de R$ 29,90.">
+<meta property="og:title" content="Virada Financeira 2027">
+<meta property="og:description" content="Saiba para onde vai cada real e monte o seu plano para sair do vermelho. 15 minutos por semana.">
+<meta property="og:image" content="https://matheusrai.github.io/virada-financeira/img/painel.webp">
+<meta property="og:url" content="https://matheusrai.github.io/virada-financeira/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F2A43">
+
+<!-- ============ CONFIGURAÇÃO: só isto precisa ser trocado ============ -->
+<script>
+  // 1) Cole aqui o link do checkout (Kiwify, Hotmart etc.)
+  const CHECKOUT_URL = "COLE_AQUI_O_LINK_DO_CHECKOUT";
+</script>
+<!-- 2) Pixel da Meta (opcional): cole o código do pixel logo abaixo desta linha -->
+
+<style>
+  :root {
+    --navy: #0F2A43; --navy-2: #173B5C; --green: #1F9D6B; --green-d: #167A53;
+    --yellow: #FFD24A; --cream: #FBF8F1; --paper: #FFFFFF; --ink: #17222D;
+    --muted: #5B6B7A; --line: #E4E0D5; --red: #D64545;
+    --radius: 16px; --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; padding-bottom: 76px;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 6.2vw, 3.5rem); font-weight: 800; }
+  h2 { font-size: clamp(1.6rem, 4.4vw, 2.4rem); font-weight: 800; }
+  h3 { font-size: 1.15rem; font-weight: 700; }
+  p { margin: 0; }
+  section { padding: 64px 0; }
+  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
+
+  .topbar { background: var(--yellow); color: var(--navy); font-size: .85rem; font-weight: 700; text-align: center; padding: 8px 16px; }
+
+  .hero { background: var(--navy); color: #fff; padding: 48px 0 0; overflow: hidden; }
+  .hero .eyebrow { color: var(--yellow); }
+  .hero h1 { margin: 14px 0 18px; max-width: 17ch; }
+  .hero h1 em { font-style: normal; color: var(--yellow); }
+  .hero .lead { color: #C9D6E2; }
+  .hero-cta { margin: 28px 0 10px; }
+  .micro { font-size: .88rem; color: #A9BACA; }
+  .window { margin-top: 40px; background: #fff; border-radius: 14px 14px 0 0; box-shadow: 0 -8px 60px rgba(0,0,0,.35); overflow: hidden; }
+  .window-bar { background: #E9EDF1; padding: 9px 14px; display: flex; gap: 7px; align-items: center; }
+  .window-bar i { width: 11px; height: 11px; border-radius: 50%; background: #C5CDD5; }
+  .window-bar span { margin-left: 10px; font-size: .78rem; color: #5B6B7A; font-weight: 600; }
+
+  .btn {
+    display: inline-block; background: var(--green); color: #fff; font-weight: 800; font-size: 1.1rem;
+    padding: 17px 30px; border-radius: 12px; text-decoration: none; text-align: center;
+    box-shadow: 0 6px 0 var(--green-d); transition: transform .08s, box-shadow .08s;
+  }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--green-d); }
+  .btn:active { transform: translateY(6px); box-shadow: none; }
+  .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+  .pain { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .pain-grid { display: grid; gap: 14px; margin-top: 28px; }
+  .pain-item { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .pain-item b { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+  .pain-item span { color: var(--muted); font-size: .97rem; }
+  .stat { margin-top: 28px; border-left: 5px solid var(--red); padding: 6px 0 6px 18px; }
+  .stat b { font-size: 1.5rem; display: block; line-height: 1.2; }
+  .stat small { color: var(--muted); }
+
+  .cards { display: grid; gap: 14px; margin-top: 32px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--yellow); padding: 3px 9px; border-radius: 99px; margin-bottom: 12px; }
+  .card p { color: var(--muted); font-size: .98rem; margin-top: 6px; }
+
+  .shots { background: var(--navy); color: #fff; }
+  .shots .lead { color: #C9D6E2; }
+  .shot { margin-top: 36px; }
+  .shot figure { margin: 0; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+  .shot figcaption { margin-top: 14px; }
+  .shot figcaption b { display: block; font-size: 1.1rem; }
+  .shot figcaption span { color: #C9D6E2; font-size: .98rem; }
+  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .scroll-x img { min-width: 640px; }
+
+  .steps { counter-reset: s; display: grid; gap: 16px; margin-top: 30px; }
+  .step { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 22px 76px; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; left: 20px; top: 20px; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--yellow); font-weight: 800; font-size: 1.15rem; display: grid; place-items: center; }
+  .step p { color: var(--muted); margin-top: 4px; font-size: .98rem; }
+
+  .fit { display: grid; gap: 16px; margin-top: 30px; }
+  .fit > div { border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); background: var(--paper); }
+  .fit ul { margin: 12px 0 0; padding: 0; list-style: none; }
+  .fit li { padding: 7px 0 7px 30px; position: relative; font-size: .98rem; }
+  .fit li::before { position: absolute; left: 0; top: 7px; font-weight: 800; }
+  .fit .yes li::before { content: "✓"; color: var(--green); }
+  .fit .no li::before { content: "✕"; color: var(--red); }
+
+  .offer { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .offer-box { max-width: 620px; margin: 28px auto 0; border: 3px solid var(--navy); border-radius: 22px; overflow: hidden; background: #fff; }
+  .offer-head { background: var(--navy); color: #fff; padding: 20px 26px; }
+  .offer-head b { font-size: 1.3rem; display: block; }
+  .offer-head span { color: #C9D6E2; font-size: .95rem; }
+  .offer-body { padding: 24px 26px 28px; }
+  .offer-body ul { list-style: none; margin: 0 0 22px; padding: 0; }
+  .offer-body li { padding: 9px 0 9px 32px; border-bottom: 1px dashed var(--line); position: relative; }
+  .offer-body li::before { content: "✓"; position: absolute; left: 2px; color: var(--green); font-weight: 800; }
+  .price { text-align: center; margin: 6px 0 18px; }
+  .price small { display: block; color: var(--muted); font-size: .95rem; }
+  .price b { font-size: 3.4rem; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); line-height: 1.1; }
+  .price b sup { font-size: 1.3rem; vertical-align: top; position: relative; top: .5rem; margin-right: 3px; }
+  .offer-body .btn { display: block; }
+  .guarantee { display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; background: var(--cream); border-radius: 12px; padding: 16px; font-size: .95rem; }
+  .guarantee .seal { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--yellow); color: var(--navy); display: grid; place-items: center; font-weight: 800; font-size: .8rem; line-height: 1; text-align: center; }
+
+  .faq details { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; margin-top: 12px; }
+  .faq summary { cursor: pointer; font-weight: 700; padding: 18px 26px 18px 0; list-style: none; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 1.5rem; color: var(--green); font-weight: 400; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { color: var(--muted); padding-bottom: 18px; font-size: .98rem; }
+
+  footer { background: var(--navy); color: #A9BACA; font-size: .85rem; padding: 36px 0 30px; }
+  footer p + p { margin-top: 10px; }
+  footer b { color: #fff; }
+
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(15,42,67,.12); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 10; }
+  .sticky div { line-height: 1.2; }
+  .sticky small { color: var(--muted); font-size: .78rem; display: block; }
+  .sticky b { font-size: 1.25rem; color: var(--navy); }
+  .sticky .btn { padding: 12px 20px; font-size: 1rem; box-shadow: 0 4px 0 var(--green-d); }
+
+  @media (min-width: 760px) {
+    section { padding: 88px 0; }
+    .hero { padding-top: 72px; }
+    .pain-grid { grid-template-columns: repeat(4, 1fr); }
+    .cards { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .fit { grid-template-columns: 1fr 1fr; }
+    .shot { display: grid; grid-template-columns: 1.7fr 1fr; gap: 32px; align-items: center; }
+    .shot:nth-child(even) figure { order: 2; }
+    .shot figcaption { margin-top: 0; }
+    .scroll-x img { min-width: 0; }
+    body { padding-bottom: 0; }
+    .sticky { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">Planilha para Excel e Google Planilhas · Acesso imediato por e-mail</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Virada Financeira 2027</p>
+    <h1>Chega de terminar o mês <em>sem saber para onde o dinheiro foi.</em></h1>
+    <p class="lead">Uma planilha pronta que mostra cada real que entra e sai, avisa quando uma categoria estoura o limite e monta o seu plano para quitar as dívidas. Você usa 15 minutos por semana.</p>
+    <div class="hero-cta"><a class="btn" data-checkout href="#oferta">Quero a planilha por R$ 29,90</a></div>
+    <p class="micro">Pagamento único · Pix ou cartão · 7 dias de garantia</p>
+    <div class="window">
+      <div class="window-bar"><i></i><i></i><i></i><span>Virada-Financeira-2027.xlsx — Painel do mês</span></div>
+      <div class="scroll-x"><img src="img/painel.webp" width="1500" height="898" alt="Painel do mês da planilha: quanto entrou, quanto saiu, quanto sobrou e a situação de cada categoria de gasto"></div>
+    </div>
+  </div>
+</header>
+
+<section class="pain">
+  <div class="wrap">
+    <p class="eyebrow">Janeiro não perdoa</p>
+    <h2>Tudo vence ao mesmo tempo. E o salário é o mesmo.</h2>
+    <div class="pain-grid">
+      <div class="pain-item"><b>IPVA e IPTU</b><span>À vista com desconto ou parcelado? Quase ninguém faz a conta.</span></div>
+      <div class="pain-item"><b>Material escolar</b><span>Lista, uniforme, matrícula. Tudo na mesma quinzena.</span></div>
+      <div class="pain-item"><b>Fatura do Natal</b><span>As parcelas de dezembro chegam junto com as contas do ano novo.</span></div>
+      <div class="pain-item"><b>Juros do cartão</b><span>Pagar o mínimo parece alívio, mas a dívida continua crescendo.</span></div>
+    </div>
+    <div class="stat">
+      <b>Mais de 8 em cada 10 famílias brasileiras têm alguma dívida.</b>
+      <small>Fonte: Pesquisa de Endividamento e Inadimplência do Consumidor (Peic/CNC), 2026.</small>
+    </div>
+    <p class="lead" style="margin-top:24px">O problema raramente é falta de esforço. É falta de enxergar. Quando você vê os números na sua frente, as decisões ficam simples.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">O que vem dentro</p>
+    <h2>Um arquivo. Sete ferramentas que conversam entre si.</h2>
+    <p class="lead" style="margin-top:14px">Você anota os gastos em um lugar só. O resto se calcula sozinho.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Aba 1</span><h3>Painel do mês</h3><p>Quanto entrou, quanto saiu, quanto sobrou. Cada categoria ganha um sinal: ok, atenção ou estourou.</p></div>
+      <div class="card"><span class="tag">Aba 2</span><h3>Lançamentos</h3><p>Uma linha por gasto, com listas prontas para escolher. Um minuto por dia, inclusive pelo celular.</p></div>
+      <div class="card"><span class="tag">Aba 3</span><h3>Orçamento 50/30/20</h3><p>Defina o limite de cada categoria e compare o seu plano com a regra 50/30/20, sem fórmulas para montar.</p></div>
+      <div class="card"><span class="tag">Aba 4</span><h3>Plano de quitação de dívidas</h3><p>Mostra quanto os juros levam por mês, por qual dívida começar e quantos meses faltam. Tem simulador de pagamento extra.</p></div>
+      <div class="card"><span class="tag">Aba 5</span><h3>Contas de janeiro</h3><p>IPVA, IPTU, material escolar: a planilha calcula o juro escondido no parcelamento e diz o que compensa.</p></div>
+      <div class="card"><span class="tag">Aba 6</span><h3>Metas 2027</h3><p>Dê nome e prazo ao que você quer. Ela diz quanto guardar por mês e calcula a sua reserva de emergência.</p></div>
+      <div class="card"><span class="tag">Aba 7</span><h3>Desafio das 52 semanas</h3><p>Um plano semanal para criar o hábito de guardar, começando com o valor que couber no seu bolso.</p></div>
+      <div class="card"><span class="tag">Guia</span><h3>Comece aqui</h3><p>Passo a passo em 6 etapas dentro do próprio arquivo, incluindo como abrir no Google Planilhas e no celular.</p></div>
+      <div class="card"><span class="tag">Seu</span><h3>Categorias editáveis</h3><p>Renomeie as categorias do seu jeito. Painel, orçamento e listas se atualizam sozinhos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="shots">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--yellow)">Veja por dentro</p>
+    <h2>Estas são telas reais da planilha.</h2>
+    <p class="lead" style="margin-top:14px">Os números das imagens são exemplos que já vêm preenchidos para você entender como funciona. Depois é só apagar e colocar os seus.</p>
+
+    <div class="shot">
+      <figure class="scroll-x"><img loading="lazy" src="img/dividas.webp" width="1500" height="566" alt="Aba de dívidas: lista de dívidas com juros por mês, ordem de prioridade e meses para quitar"></figure>
+      <figcaption><b>Por qual dívida começar</b><span>Você lista o que deve. Ela calcula os juros que saem todo mês, a ordem de ataque e quantos meses você economiza pagando um pouco a mais.</span></figcaption>
+    </div>
+    <div class="shot">
+      <figure class="scroll-x"><img loading="lazy" src="img/contas.webp" width="1431" height="430" alt="Aba Contas de janeiro: comparação entre pagar à vista e parcelado para IPVA, IPTU e material escolar"></figure>
+      <figcaption><b>À vista ou parcelado?</b><span>Digite o valor e o desconto. A coluna final responde: pague à vista ou pode parcelar.</span></figcaption>
+    </div>
+    <div class="shot">
+      <figure class="scroll-x"><img loading="lazy" src="img/lancamentos.webp" width="1143" height="526" alt="Aba de lançamentos: uma linha por gasto com data, descrição, categoria, valor e forma de pagamento"></figure>
+      <figcaption><b>Anotar leva um minuto</b><span>Data, descrição, categoria e valor. As listas já vêm prontas para você só escolher.</span></figcaption>
+    </div>
+    <div class="shot">
+      <figure class="scroll-x"><img loading="lazy" src="img/metas.webp" width="1206" height="482" alt="Aba de metas: valor total, quanto já tem, prazo e quanto guardar por mês"></figure>
+      <figcaption><b>Metas com número e prazo</b><span>Reserva, viagem, quitar o cartão. Você vê o progresso e sabe exatamente quanto separar por mês.</span></figcaption>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Do pagamento ao controle em menos de meia hora.</h2>
+    <div class="steps">
+      <div class="step"><h3>Receba o arquivo</h3><p>Assim que o pagamento é aprovado, o link para baixar chega no seu e-mail.</p></div>
+      <div class="step"><h3>Preencha renda e limites</h3><p>Abra no Excel ou no Google Planilhas, digite quanto ganha e ajuste as sugestões de limite.</p></div>
+      <div class="step"><h3>Anote e acompanhe</h3><p>Lance os gastos na semana e olhe o Painel. Em um mês você já sabe onde dá para cortar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Para quem é. E para quem não é.</h2>
+    <div class="fit">
+      <div class="yes">
+        <h3>É para você se</h3>
+        <ul>
+          <li>o dinheiro acaba antes do mês e você não sabe dizer onde foi;</li>
+          <li>tem dívidas e não sabe por qual começar;</li>
+          <li>já tentou aplicativos e desistiu por serem complicados;</li>
+          <li>quer começar 2027 com as contas na ponta do lápis.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Não é para você se</h3>
+        <ul>
+          <li>procura dica de investimento ou promessa de dinheiro fácil;</li>
+          <li>não pretende anotar os gastos, nem um minuto por dia;</li>
+          <li>precisa de controle financeiro de empresa (esta é pessoal e familiar).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <p class="eyebrow" style="text-align:center">A oferta</p>
+    <h2 style="text-align:center">Tudo isso por menos que uma pizza.</h2>
+    <div class="offer-box">
+      <div class="offer-head"><b>Virada Financeira 2027</b><span>Planilha completa · Excel e Google Planilhas</span></div>
+      <div class="offer-body">
+        <ul>
+          <li>Painel do mês com alerta de categorias</li>
+          <li>Lançamentos com listas prontas</li>
+          <li>Orçamento com a regra 50/30/20</li>
+          <li>Plano de quitação de dívidas com simulador</li>
+          <li>Contas de janeiro: à vista ou parcelado</li>
+          <li>Metas 2027 e reserva de emergência</li>
+          <li>Desafio das 52 semanas</li>
+          <li>Guia Comece aqui, passo a passo</li>
+        </ul>
+        <div class="price"><small>Pagamento único, sem mensalidade</small><b><sup>R$</sup>29,90</b></div>
+        <a class="btn" data-checkout href="#oferta">Quero organizar meu dinheiro</a>
+        <div class="guarantee">
+          <div class="seal">7<br>dias</div>
+          <p><b>Garantia de 7 dias.</b> Abriu, usou e não gostou? Peça o reembolso em até 7 dias pela própria plataforma de pagamento e receba 100% do valor de volta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap" style="max-width:760px">
+    <p class="eyebrow">Perguntas frequentes</p>
+    <h2>Antes de comprar</h2>
+    <details><summary>Preciso saber mexer no Excel?</summary><p>Não. Você só digita nas células amarelas e escolhe opções em listas. As fórmulas já estão prontas, e a aba Comece aqui explica cada passo.</p></details>
+    <details><summary>Funciona no celular?</summary><p>Sim. Importe o arquivo para o Google Planilhas (grátis) e use pelo aplicativo no Android ou no iPhone. O passo a passo está dentro da planilha.</p></details>
+    <details><summary>Não tenho o Excel. E agora?</summary><p>Sem problema: o Google Planilhas é gratuito e abre o arquivo normalmente, pelo computador ou pelo celular.</p></details>
+    <details><summary>Como recebo?</summary><p>Logo depois da aprovação do pagamento você recebe um e-mail com o link para baixar. No Pix, costuma chegar em poucos minutos.</p></details>
+    <details><summary>Tem mensalidade?</summary><p>Não. É um pagamento único e o arquivo é seu.</p></details>
+    <details><summary>Serve para casal ou família?</summary><p>Serve. Basta lançar as receitas e os gastos de todos na mesma planilha. No Google Planilhas, duas pessoas podem preencher ao mesmo tempo.</p></details>
+    <details><summary>Ela vai me tirar das dívidas?</summary><p>A planilha organiza, mostra as prioridades e faz as contas. Quem paga as dívidas é você, seguindo o plano. Ela é uma ferramenta de organização, não uma promessa de resultado nem consultoria financeira.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso integral, direto na plataforma de pagamento.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Virada Financeira 2027</b></p>
+    <p>Este produto é uma ferramenta de organização financeira pessoal. Não constitui consultoria, assessoria ou recomendação de investimento. Os cálculos de juros são estimativas e os resultados dependem do uso e da situação de cada pessoa.</p>
+    <!-- RODAPE-VENDEDOR: inserir aqui "Vendido por: nome · CPF/CNPJ · e-mail de atendimento" -->
+    <p>Este site não é afiliado ao Facebook, ao Instagram ou à Meta.</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <div><small>Pagamento único</small><b>R$ 29,90</b></div>
+  <a class="btn" data-checkout href="#oferta">Quero a planilha</a>
+</div>
+
+<script>
+  (function () {
+    var ok = /^https?:\/\//.test(CHECKOUT_URL);
+    if (!ok) return;
+    // repassa os parâmetros de campanha (utm_source etc.) para o checkout
+    var qs = location.search ? (CHECKOUT_URL.indexOf("?") > -1 ? "&" : "?") + location.search.slice(1) : "";
+    document.querySelectorAll("[data-checkout]").forEach(function (a) { a.href = CHECKOUT_URL + qs; });
+  })();
+</script>
+</body>
+</html>
